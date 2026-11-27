@@ -12,6 +12,10 @@ if ([...LINE].length < 1 || [...LINE].length > 240) {
 if (!LINE.trim()) {
   throw new Error("entry must not be only white space");
 }
+if (LINE.includes("\n") || LINE.includes("\r")) {
+  throw new Error("entry must be a single line");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
+console.log(`wrote ${[...LINE].length} characters to /output/entry.txt`);
